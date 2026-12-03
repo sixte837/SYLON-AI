@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sylon-ia.sixtedlf.workers.dev/sitemap.xml

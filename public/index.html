@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07090d">
+<meta name="description" content="SYLON AI est un assistant IA en ligne pour poser des questions, rédiger, trouver des idées, analyser des images et créer des visuels. Découvrez une interface simple et futuriste.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://sylon-ia.sixtedlf.workers.dev/">
+<meta property="og:url" content="https://sylon-ia.sixtedlf.workers.dev/">
+<meta name="google-site-verification" content="w7HqO5IyhaNyBR6t47jK_yye1bQcPrQ2zbGDmptH0XQ" />
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="SYLON AI">
+<meta property="og:title" content="SYLON AI — Assistant IA en ligne">
+<meta property="og:description" content="Posez vos questions, rédigez, explorez des idées, analysez des images et créez des visuels avec SYLON AI.">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SYLON AI — Assistant IA en ligne">
+<meta name="twitter:description" content="Un assistant IA en ligne pour vos questions, idées, textes et images.">
+<title>SYLON AI – Assistant IA en ligne pour questions, idées et images</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="manifest" href="manifest.webmanifest">
+<!-- Cloudflare Web Analytics: insert the official beacon snippet here after creating the site beacon in the Cloudflare dashboard. No token is fabricated. -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SYLON AI","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"fr","description":"Assistant IA en ligne pour poser des questions, aider à rédiger, générer des idées, analyser des images et créer des visuels. L'accès aux moteurs gratuits peut varier selon leur disponibilité."}
+</script>
+<style>
+:root{color-scheme:dark;--bg:#07090d;--line:rgba(255,255,255,.085);--muted:#929ba9;--cyan:#51d9ed;--text:#e8edf3}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,textarea,select{font:inherit}button{cursor:pointer}
+.app{height:100dvh;display:flex;overflow:hidden;background:radial-gradient(ellipse at 60% 35%,rgba(16,105,125,.09),transparent 48%),var(--bg)}
+.sidebar{width:260px;flex-shrink:0;border-right:1px solid var(--line);background:rgba(9,12,17,.96);display:flex;flex-direction:column;padding:19px 14px}
+.brand{display:flex;align-items:center;gap:11px;padding:3px 8px 24px}
+.mark{width:38px;height:38px;border:1px solid #39cce344;background:#35cde712;border-radius:12px;display:grid;place-items:center;color:var(--cyan);font-size:23px;box-shadow:0 0 25px #20c9e51c}
+.brand strong{font-size:16px;letter-spacing:3px}.brand small{display:block;color:#697481;font-size:9px;letter-spacing:2px;margin-top:3px}
+.new{width:100%;border:1px solid #3dd5e63d;background:#10232a;color:#c5f8ff;border-radius:11px;padding:12px;text-align:left;font-size:13px}
+.new:hover,.suggest:hover{border-color:#53d9ed88;background:#102b33}
+.side-label{font-size:10px;letter-spacing:1.6px;color:#66717f;margin:26px 8px 10px}
+.history{overflow:auto;flex:1}
+.hitem{display:flex;align-items:center;border-radius:8px}.hitem:hover,.hitem.active{background:#ffffff0b}
+.hitem .t{flex:1;min-width:0;padding:10px 11px;text-align:left;background:transparent;border:0;color:#aab3bf;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hitem.active .t,.hitem:hover .t{color:#fff}
+.hitem .x{opacity:0;background:transparent;border:0;color:#8a95a3;padding:6px 9px;font-size:14px}.hitem:hover .x{opacity:1}.hitem .x:hover{color:#ff9b9b}
+.side-bottom{border-top:1px solid var(--line);padding-top:13px}
+.side-bottom button{width:100%;background:transparent;border:0;color:#9aa4b1;text-align:left;padding:10px;border-radius:8px;font-size:12px}
+.side-bottom button:hover{background:#ffffff0b;color:#fff}
+.main{min-width:0;flex:1;display:flex;flex-direction:column}
+.top{height:62px;flex-shrink:0;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 25px;background:#07090dd9}
+.top-title{font-size:12px;color:#8f9aa8}
+.status{border:1px solid var(--line);border-radius:20px;padding:7px 12px;color:#a6b0bd;font-size:11px;display:flex;align-items:center;gap:7px}
+.dot{width:7px;height:7px;border-radius:50%;background:#50d9a1;box-shadow:0 0 9px #50d9a1}.dot.busy{background:var(--cyan);box-shadow:0 0 9px var(--cyan);animation:p 1s infinite}
+@keyframes p{50%{opacity:.35}}
+.center{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center}
+.welcome{width:min(720px,100%);margin:auto;padding:35px 22px;text-align:center}
+.hero-mark{margin:0 auto 23px;width:66px;height:66px;border-radius:20px;border:1px solid #42d4e54a;background:#39d4e511;display:grid;place-items:center;color:var(--cyan);font-size:36px;box-shadow:0 0 45px #22cce51b}
+.welcome h1{font-size:clamp(27px,4vw,39px);font-weight:620;letter-spacing:-1.3px;margin:0;color:#f6f8fb}.welcome h1 span{color:var(--cyan)}
+.sub{color:#929ba8;margin:12px 0 4px;font-size:15px}.tagline{font-size:10px;letter-spacing:1.6px;color:#5f6b78}
+.suggestions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:30px auto 0;max-width:590px}
+.suggest{border:1px solid var(--line);background:#ffffff06;color:#c5ced8;border-radius:11px;text-align:left;padding:14px;font-size:12px;display:flex;align-items:center;gap:11px}
+.sicon{width:31px;height:31px;display:grid;place-items:center;border:1px solid #ffffff17;border-radius:9px;color:var(--cyan);font-size:15px}
+.messages{width:min(780px,100%);padding:30px 22px 15px;display:none}
+.message{display:flex;gap:12px;margin:0 0 26px;line-height:1.7;font-size:14px}
+.avatar{width:29px;height:29px;flex-shrink:0;border:1px solid #38d2e53b;background:#36cde611;color:var(--cyan);border-radius:9px;display:grid;place-items:center;font-size:15px}
+.message.user .avatar{background:#ffffff0c;border-color:var(--line);color:#cbd5e1}
+.body{padding-top:2px;min-width:0;flex:1;overflow-wrap:anywhere}.who{font-size:10px;color:#788593;margin-bottom:5px;letter-spacing:.7px}
+.message.user .content{white-space:pre-wrap}
+.content>*:first-child{margin-top:0}.content>*:last-child{margin-bottom:0}
+.content p{margin:0 0 10px}.content h3,.content h4,.content h5,.content h6{margin:18px 0 8px;line-height:1.3;color:#f3f7fa}.content h3{font-size:17px}.content h4{font-size:15px}.content h5,.content h6{font-size:14px}
+.content ul,.content ol{margin:0 0 10px;padding-left:22px}.content li{margin:3px 0}
+.content a{color:var(--cyan)}.content hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.content blockquote{margin:0 0 10px;padding:2px 14px;border-left:3px solid #39cce355;color:#aab6c2}
+
+.content img.generated-image{display:block;width:min(100%,560px);height:auto;border-radius:13px;border:1px solid var(--line);margin:10px 0}.content .image-open{display:inline-block;margin:2px 0 12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;font-size:12px;text-decoration:none;color:var(--cyan)}
+.content code{background:#ffffff12;border-radius:5px;padding:1px 6px;font:12.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.code{margin:0 0 12px;border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#0a0e14}
+.code-h{display:flex;justify-content:space-between;align-items:center;padding:6px 12px;background:#ffffff08;font-size:11px;color:#8794a3}
+.code pre{margin:0;padding:12px 14px;overflow:auto}.code pre code{background:none;padding:0;font-size:12.5px;line-height:1.6;white-space:pre}
+.tw{overflow:auto;margin:0 0 12px}table{border-collapse:collapse;font-size:13px}th,td{border:1px solid var(--line);padding:7px 12px;text-align:left}th{background:#ffffff0a}
+.btn{background:transparent;border:1px solid transparent;color:#7f8b99;border-radius:7px;padding:3px 8px;font-size:11px}.btn:hover{color:#fff;background:#ffffff0d}
+.acts{margin-top:6px;display:flex;gap:4px}
+.cursor{display:inline-block;width:7px;height:15px;background:var(--cyan);margin-left:2px;vertical-align:-2px;animation:p 1s infinite}
+.err{border:1px solid #ff9b9b44;background:#ff9b9b10;color:#ffc2c2;border-radius:11px;padding:12px 14px;font-size:13px;margin:0 0 22px 41px;display:flex;gap:12px;align-items:center;justify-content:space-between}
+.err button{border:1px solid #ff9b9b66;background:transparent;color:#ffd0d0;border-radius:8px;padding:6px 11px;flex-shrink:0}
+.composer-wrap{padding:12px 20px 19px;background:linear-gradient(transparent,#07090d 22%)}
+.composer{max-width:780px;margin:auto;border:1px solid #ffffff20;background:#111720;border-radius:15px;padding:10px 11px;display:flex;align-items:flex-end;gap:10px;box-shadow:0 12px 40px #0005}
+.composer:focus-within{border-color:#51d9ed66}
+.composer textarea{resize:none;flex:1;min-height:27px;max-height:170px;border:0;outline:0;background:transparent;color:#edf3f7;padding:7px 5px;font-size:14px}.composer textarea::placeholder{color:#697584}
+.attach{width:35px;height:35px;border:1px solid #ffffff20;border-radius:10px;background:#1a222d;color:#b8c5d3;font-size:18px;flex-shrink:0}.attach:hover{border-color:#51d9ed66;color:#fff}.attachment-preview{display:none;max-width:780px;margin:0 auto 8px;padding:8px 10px;background:#111720;border:1px solid #ffffff20;border-radius:12px;gap:8px;align-items:center}.attachment-preview img{width:58px;height:58px;object-fit:cover;border-radius:8px}.attachment-preview .filemeta{font-size:11px;color:#b9c3cf;flex:1;overflow:hidden;text-overflow:ellipsis}.attachment-preview button{border:0;background:#ffffff10;color:#e4edf5;border-radius:8px;padding:6px 9px}.message.user .attached-photo{display:block;max-width:min(340px,100%);max-height:300px;object-fit:contain;border-radius:10px;margin:0 0 8px}.send{width:35px;height:35px;border:0;border-radius:10px;background:#36cce0;color:#071115;font-size:19px;font-weight:700}.send:disabled{opacity:.35;cursor:not-allowed}.send.stop{background:#ff9b9b}
+.foot{text-align:center;color:#596573;font-size:10px;margin:9px 0 0}
+.mobile-menu{display:none;background:none;border:0;color:#aab4c0;font-size:20px}
+.modal-back{position:fixed;inset:0;background:#000a;display:none;place-items:center;padding:20px;z-index:9}
+.modal{width:min(440px,100%);border:1px solid var(--line);border-radius:16px;background:#10161e;padding:22px}.modal h2{font-size:17px;margin:0 0 14px}.modal p{font-size:12px;color:#9aa6b2;line-height:1.6}
+.modal label{display:block;font-size:11px;color:#8c98a6;margin:14px 0 6px}
+.modal select{width:100%;background:#0a0f15;border:1px solid #ffffff20;color:#e8edf3;padding:9px 11px;border-radius:8px;margin-bottom:16px;font-size:13px}
+.modal button{background:#1b2b34;border:1px solid #ffffff20;color:#d9faff;padding:9px 13px;border-radius:8px;margin-right:8px}.modal .danger{color:#ffb4b4}
+.seo-intro{max-width:680px;margin:34px auto 0;text-align:left;border-top:1px solid var(--line);padding:24px 4px 4px;color:#aab3bf;font-size:13px;line-height:1.75}
+.seo-intro h2{color:#dce5ed;font-size:17px;font-weight:600;margin:0 0 10px;letter-spacing:-.2px}
+.seo-intro h3{color:#c7d4df;font-size:13px;margin:16px 0 5px}
+.seo-intro p{margin:0 0 10px}
+.seo-intro ul{padding-left:20px;margin:7px 0 12px}
+.seo-intro li{margin:3px 0}
+@media(max-width:700px){.sidebar{position:fixed;z-index:5;inset:0 auto 0 0;width:275px;transform:translateX(-105%);transition:transform .2s}.sidebar.open{transform:none}.mobile-menu{display:block}.top{padding:0 14px}.welcome{padding:25px 16px}.suggestions{grid-template-columns:1fr}.composer-wrap{padding:10px 12px 14px}.messages{padding:22px 15px}.top-title{max-width:45vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.err{margin-left:0}}
+
+.account-button{background:#10232a;border:1px solid #39cce344;color:#c5f8ff;border-radius:10px;padding:8px 12px;font-size:12px;white-space:nowrap}
+.account-button:hover{border-color:#53d9ed88;background:#102b33}
+.account-modal-back{position:fixed;inset:0;background:#000b;display:none;place-items:center;padding:18px;z-index:20}
+.account-modal{width:min(440px,100%);max-height:90dvh;overflow:auto;background:#10161e;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 20px 70px #0008}
+.account-modal h2{font-size:17px;margin:0 0 8px}.account-modal p{font-size:12px;color:#9aa6b2;line-height:1.55}
+.account-modal label{display:block;font-size:11px;color:#8c98a6;margin:12px 0 6px}
+.account-modal input{width:100%;background:#0a0f15;border:1px solid #ffffff20;color:#e8edf3;padding:10px;border-radius:8px;font-size:13px}
+.account-modal .account-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.account-modal .account-actions button{background:#1b2b34;border:1px solid #ffffff20;color:#d9faff;padding:9px 13px;border-radius:8px;font-size:12px}
+.account-modal .account-status{margin-top:12px;color:#a6b0bd;font-size:12px;min-height:18px}
+@media(max-width:700px){.account-button{padding:7px 9px;font-size:11px}}
+
+
+/* Studio visuel SYLON — outils réellement disponibles dans le navigateur + liens externes */
+.studio-toggle{border:1px solid #39cce344;background:#10232a;color:#c5f8ff;border-radius:9px;padding:8px 11px;font-size:11px}
+.studio-toggle:hover{border-color:#53d9ed88;background:#102b33}
+.studio-panel{display:none;width:min(900px,100%);padding:24px 20px 35px;margin:0 auto;overflow:auto}
+.studio-head h2{margin:0;color:#f4f8fb;font-size:22px}.studio-head p{margin:7px 0 18px;color:#929ba8;font-size:12px;line-height:1.55}
+.studio-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}.studio-tabs button,.studio-action{border:1px solid var(--line);background:#ffffff08;color:#cbd5df;border-radius:9px;padding:9px 12px;font-size:12px}.studio-tabs button.active,.studio-action.primary{border-color:#39cce366;background:#102b33;color:#d9fbff}
+.studio-section{display:none}.studio-section.active{display:block}.studio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:11px}
+.studio-card{border:1px solid var(--line);background:#ffffff06;border-radius:13px;padding:14px;min-width:0}.studio-card h3{margin:0 0 6px;font-size:14px;color:#eef6fa}.studio-card p{margin:0 0 12px;color:#9aa6b2;font-size:11px;line-height:1.5}.studio-card a{display:inline-block;color:var(--cyan);font-size:11px;text-decoration:none;border:1px solid #51d9ed33;border-radius:8px;padding:7px 9px;margin:3px 4px 0 0}.studio-card a:hover{background:#102b33}
+.studio-note{font-size:11px;line-height:1.55;color:#a8b3bf;border:1px solid #d5a94a33;background:#d5a94a0b;padding:11px 12px;border-radius:10px;margin:12px 0}
+.editor-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(230px,.7fr);gap:14px}.editor-preview{min-height:220px;border:1px dashed #ffffff2a;border-radius:12px;background:#0b1017;display:grid;place-items:center;overflow:hidden;padding:10px}.editor-preview canvas{max-width:100%;height:auto;max-height:480px;object-fit:contain}.editor-preview span{color:#7f8b99;font-size:12px;text-align:center}.editor-controls{border:1px solid var(--line);border-radius:12px;padding:13px;background:#ffffff05}.editor-controls label{display:block;color:#aab5c1;font-size:11px;margin:11px 0 5px}.editor-controls input[type=range]{width:100%;accent-color:#51d9ed}.editor-controls input[type=file]{width:100%;font-size:11px;color:#aab5c1}.editor-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}.editor-actions button{border:1px solid #51d9ed44;background:#10232a;color:#d7faff;border-radius:8px;padding:8px 10px;font-size:11px}.editor-actions button:disabled{opacity:.4;cursor:not-allowed}
+@media(max-width:700px){.studio-panel{padding:18px 13px}.editor-layout{grid-template-columns:1fr}.studio-toggle{padding:7px 8px}.top{padding:0 12px}}
+
+</style>
+</head>
+<body><div class="app">
+<aside class="sidebar" id="sidebar"><div class="brand"><div class="mark">✧</div><div><strong>SYLON</strong><small>ARTIFICIAL INTELLIGENCE</small></div></div>
+<button class="new" id="newChat">＋ &nbsp; Nouvelle conversation</button><div class="side-label">HISTORIQUE</div><div class="history" id="history"></div>
+<div class="side-bottom"><button id="settings">⚙ &nbsp; Paramètres</button></div></aside>
+<main class="main"><header class="top"><div style="display:flex;align-items:center;gap:10px"><button class="mobile-menu" id="menu" aria-label="Menu">☰</button><span class="top-title" id="topTitle">Nouvelle conversation</span></div>
+<div style="display:flex;align-items:center;gap:9px"><button class="studio-toggle" id="studioOpen" type="button">✧ Studio images</button><button class="account-button" id="accountOpen">Compte</button><div class="status"><i class="dot" id="dot"></i><span id="statusText">Prête</span></div></div></header>
+<div class="center" id="center">
+<section class="welcome" id="welcome"><div class="hero-mark">✧</div><h1>Bonjour, je suis <span>SYLON</span>.</h1><p class="sub">Votre intelligence artificielle, prête à vous accompagner.</p><p class="tagline" style="margin-top:8px">Pour créer une image, écrivez : « Génère une image de… »</p><p class="tagline">PLUS QU’UNE INTELLIGENCE. UN NOUVEL HORIZON.</p>
+<div class="suggestions">
+<button class="suggest" data-p="Explique-moi simplement : "><span class="sicon">▤</span>Explique-moi un sujet</button>
+<button class="suggest" data-p="Aide-moi à rédiger : "><span class="sicon">✎</span>Aide-moi à écrire</button>
+<button class="suggest" data-p="Donne-moi 10 idées originales pour : "><span class="sicon">✧</span>Donne-moi des idées</button>
+<button class="suggest" data-p="J’ai un problème : "><span class="sicon">◎</span>Aide-moi à résoudre un problème</button></div>
+<section class="seo-intro" aria-label="Présentation de SYLON AI">
+<h2>Découvrez SYLON AI, votre assistant intelligent en ligne</h2>
+<p>SYLON est un assistant d’intelligence artificielle accessible depuis votre navigateur. Il vous aide à explorer des sujets, obtenir des explications, structurer vos idées et avancer dans vos projets au quotidien.</p>
+<h3>Que pouvez-vous faire avec SYLON ?</h3>
+<ul><li>Poser des questions et demander des explications adaptées.</li><li>Rédiger, reformuler ou améliorer des textes.</li><li>Imaginer des idées, des projets ou des pistes créatives.</li><li>Joindre une image pour demander une analyse visuelle, selon la disponibilité du moteur.</li><li>Demander la création d’images lorsque la fonction est disponible.</li></ul>
+<p>SYLON privilégie une interface simple, claire et conçue pour être utilisée sur ordinateur comme sur mobile. Les services IA externes gratuits peuvent connaître des limites, des délais ou des indisponibilités.</p>
+</section></section>
+<section class="messages" id="messages"></section>
+<section class="studio-panel" id="studioPanel" aria-label="Studio images SYLON">
+ <div class="studio-head"><h2>Studio visuel <span style="color:var(--cyan)">SYLON</span></h2><p>Toutes les fonctions proposées ici restent dans SYLON. Aucun bouton ne vous redirige vers un autre site.</p></div>
+ <div class="studio-tabs" role="tablist"><button type="button" class="active" data-studio-tab="create">Créer une image</button><button type="button" data-studio-tab="edit">Retoucher une photo</button></div>
+ <div class="studio-section active" id="studio-create">
+  <div class="studio-grid">
+   <article class="studio-card"><h3>Générateur d’images SYLON</h3><p>SYLON utilise FLUX.2 Klein sur Cloudflare en premier. Si la création échoue, AI Horde est essayé automatiquement en secours. Les deux moteurs sont appelés directement depuis SYLON.</p><button class="studio-action primary" type="button" id="useSylonGenerator">Générer dans SYLON</button></article>
+   <article class="studio-card"><h3>État des moteurs</h3><p><strong>FLUX.2 Klein :</strong> moteur principal pour créer et modifier des images.</p><p><strong>AI Horde :</strong> moteur de secours pour la création uniquement ; sa file d’attente peut être longue.</p><p>Aucun compte externe ni abonnement n’est demandé dans l’interface SYLON.</p></article>
+  </div>
+  <div class="studio-note">Pour créer : appuyez sur « Générer dans SYLON », puis décrivez votre image dans la conversation. La modification par IA utilise FLUX.2 Klein. AI Horde ne sert qu’en secours pour les créations, pas pour les retouches.</div>
+ </div>
+ <div class="studio-section" id="studio-edit">
+  <article class="studio-card" style="margin-bottom:14px">
+   <h3>Modifier une photo avec FLUX</h3>
+   <p>Importez une photo, décrivez les changements souhaités, puis lancez la modification directement dans SYLON.</p>
+   <label for="fluxEditFile">Photo à modifier</label><input id="fluxEditFile" type="file" accept="image/png,image/jpeg,image/webp">
+   <label for="fluxEditPrompt" style="display:block;margin-top:10px">Que souhaitez-vous modifier ?</label>
+   <textarea id="fluxEditPrompt" rows="3" maxlength="1200" placeholder="Ex. Remplace l’arrière-plan par une plage au coucher du soleil, en conservant le sujet." style="width:100%;margin-top:6px;padding:10px;border:1px solid var(--line);border-radius:9px;background:#0b1118;color:var(--text)"></textarea>
+   <button class="studio-action primary" type="button" id="fluxEditButton" style="margin-top:10px">Modifier avec FLUX</button>
+   <p id="fluxEditStatus" role="status" style="margin-top:9px"></p>
+   <div id="fluxEditResult" style="margin-top:10px"></div>
+  </article>
+  <div class="editor-layout"><div><div class="editor-preview" id="editorPreview"><span>Choisissez une photo pour commencer la retouche locale.</span><canvas id="editorCanvas" hidden></canvas></div><div class="editor-actions"><button type="button" id="editorDownload" disabled>Télécharger la photo retouchée</button><button type="button" id="editorReset" disabled>Réinitialiser</button></div></div>
+   <div class="editor-controls"><label for="editorFile">Votre photo (traitement local)</label><input id="editorFile" type="file" accept="image/*"><label for="editorBrightness">Luminosité <span id="brightnessVal">100%</span></label><input id="editorBrightness" type="range" min="50" max="150" value="100" disabled><label for="editorContrast">Contraste <span id="contrastVal">100%</span></label><input id="editorContrast" type="range" min="50" max="160" value="100" disabled><label for="editorSaturation">Saturation <span id="saturationVal">100%</span></label><input id="editorSaturation" type="range" min="0" max="200" value="100" disabled><div class="editor-actions"><button type="button" id="editorGray" disabled>Noir et blanc</button><button type="button" id="editorWarm" disabled>Ton chaud</button></div><p style="font-size:10px;color:#84909d;line-height:1.5;margin:12px 0 0">Ces réglages fonctionnent sans compte, sans envoi de photo et sans frais. Ils ne remplacent pas une retouche générative par IA.</p></div>
+  </div>
+ </div>
+</section></div>
+<div class="composer-wrap"><div class="attachment-preview" id="attachmentPreview"><img id="attachmentThumb" alt="Aperçu de la photo"><span class="filemeta" id="attachmentName"></span><button id="removeAttachment" type="button" aria-label="Retirer la photo">✕</button></div><div class="composer"><input id="imageFile" type="file" accept="image/*" hidden><button class="attach" id="attach" type="button" title="Ajouter une photo" aria-label="Ajouter une photo">＋</button><textarea id="prompt" rows="1" placeholder="Écrivez votre message à SYLON…" autofocus></textarea><button class="send" id="send" aria-label="Envoyer">↑</button></div>
+<p class="foot">SYLON peut se tromper. Vérifiez les informations importantes.</p></div></main></div>
+
+<div class="account-modal-back" id="accountModal"><div class="account-modal" role="dialog" aria-modal="true" aria-labelledby="accountTitle"><h2 id="accountTitle">Compte SYLON</h2><p>Créez un compte SYLON ou connectez-vous. Les comptes sont enregistrés sur cet appareil uniquement (pas de synchronisation entre appareils).</p>
+<label for="accountEmail">Adresse e-mail</label><input id="accountEmail" type="email" autocomplete="email" placeholder="vous@example.com">
+<label for="accountPassword">Mot de passe</label><input id="accountPassword" type="password" autocomplete="current-password" placeholder="8 caractères minimum">
+<div class="account-actions"><button id="accountSignup">Créer un compte</button><button id="accountLogin">Se connecter</button><button id="accountLogout" style="display:none">Se déconnecter</button><button id="accountClose">Fermer</button></div><div class="account-status" id="accountStatus" role="status"></div>
+</div></div>
+
+<div class="modal-back" id="modal"><div class="modal"><h2>Paramètres</h2>
+<p>SYLON utilise des services IA externes dont la disponibilité peut varier. Le chat dépend d’un serveur distant configuré séparément ; cette archive ne contient pas ce serveur. Créée par <strong>Sixte</strong>. Votre historique reste enregistré uniquement sur cet appareil.</p>
+<label for="modelSelect">Moteur IA actif (gratuit &amp; sans clé)</label>
+<select id="modelSelect">
+  <option value="openai">SYLON Ultra (Polyvalent &amp; Précis — Défaut)</option>
+  <option value="deepseek">SYLON Raisonnement (Logique, Maths &amp; Code)</option>
+  <option value="mistral">SYLON Rapide (Réponses instantanées)</option>
+</select>
+<button id="clearAll" class="danger">Effacer tout l’historique</button><button id="closeModal">Fermer</button></div></div>
+<script>
+'use strict';
+const API='/.netlify/functions/chat',KEY='sylon-ai-conversations-v1',ACT='sylon-ai-active-conversation-v1',MOD='sylon-ai-model-v1';
+const $=id=>document.getElementById(id);
+let studioPanel=null;
+let conversations=[],activeId=null,selectedModel='openai',busy=false,ctrl=null,lastError=null,aborted=false,pendingAttachment=null;
+try{conversations=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(conversations))conversations=[];activeId=localStorage.getItem(ACT);selectedModel=localStorage.getItem(MOD)||'openai'}catch{}
+$('modelSelect').value=selectedModel;
+$('modelSelect').onchange=e=>{selectedModel=e.target.value;try{localStorage.setItem(MOD,selectedModel)}catch{}};
+// save() is defined later with optional cloud synchronization.
+const cur=()=>conversations.find(x=>x.id===activeId);
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Markdown léger et sûr (le HTML est échappé avant tout traitement) */
+function md(src){
+  const blocks=[];
+  const t=esc(src).replace(/```([\w+#-]*)[^\S\n]*\n?([\s\S]*?)(?:```|$)/g,(m,lang,code)=>{
+    blocks.push('<div class="code"><div class="code-h"><span>'+(lang||'code')+'</span><button class="btn" data-copy>Copier</button></div><pre><code>'+code.replace(/\n$/,'')+'</code></pre></div>');
+    return '\n\u0000'+(blocks.length-1)+'\u0000\n'});
+  const inl=s=>s.replace(/!\[([^\]\n]*)\]\(((?:https?:\/\/[^\s)]+|data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+))\)/g,(_,alt,url)=>`<img class="generated-image" alt="${alt}" src="${url}" loading="lazy"><a class="image-open" href="${url}" target="_blank" rel="noopener noreferrer">Ouvrir / enregistrer l’image</a>`).replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\s][^*\n]*?)\*(?!\w)/g,'$1<em>$2</em>').replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  const L=t.split('\n');let out='',list=null;const close=()=>{if(list){out+='</'+list+'>';list=null}};
+  const isRow=l=>/^\s*\|.+\|\s*$/.test(l||'');
+  for(let i=0;i<L.length;i++){const l=L[i];let m;
+    if(/^\u0000\d+\u0000$/.test(l.trim())){close();out+=l.trim();continue}
+    if(m=l.match(/^(#{1,4})\s+(.*)/)){close();const n=m[1].length+2;out+='<h'+n+'>'+inl(m[2])+'</h'+n+'>';continue}
+    if(isRow(l)&&/^\s*\|?\s*:?-{2,}[\s:|-]*$/.test(L[i+1]||'')){close();
+      const cells=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>inl(c.trim()));const h=cells(l);let rows='';i+=2;
+      while(i<L.length&&isRow(L[i])){rows+='<tr>'+cells(L[i]).map(c=>'<td>'+c+'</td>').join('')+'</tr>';i++}i--;
+      out+='<div class="tw"><table><thead><tr>'+h.map(c=>'<th>'+c+'</th>').join('')+'</tr></thead><tbody>'+rows+'</tbody></table></div>';continue}
+    if(m=l.match(/^\s*[-*•]\s+(.*)/)){if(list!=='ul'){close();out+='<ul>';list='ul'}out+='<li>'+inl(m[1])+'</li>';continue}
+    if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=='ol'){close();out+='<ol>';list='ol'}out+='<li>'+inl(m[1])+'</li>';continue}
+    if(/^\s*(-{3,}|\*{3,})\s*$/.test(l)){close();out+='<hr>';continue}
+    if(m=l.match(/^&gt;\s?(.*)/)){close();out+='<blockquote>'+inl(m[1])+'</blockquote>';continue}
+    if(!l.trim()){close();continue}
+    close();out+='<p>'+inl(l)+'</p>'}
+  close();return out.replace(/\u0000(\d+)\u0000/g,(m,n)=>blocks[n])}
+
+function getMessageText(content){if(typeof content==='string')return content;if(Array.isArray(content))return content.filter(p=>p&&p.type==='text').map(p=>p.text||'').join(' ').trim();return ''}
+function row(role,message){const r=document.createElement('div');r.className='message '+role;
+  r.innerHTML='<div class="avatar">'+(role==='user'?'●':'✧')+'</div><div class="body"><div class="who">'+(role==='user'?'VOUS':'SYLON')+'</div><div class="content"></div></div>';
+  const c=r.querySelector('.content');if(role==='user'){const txt=getMessageText(message);c.textContent=txt;if(Array.isArray(message)){const imagePart=message.find(p=>p&&p.type==='image_url'&&p.image_url&&typeof p.image_url.url==='string');if(imagePart){const img=document.createElement('img');img.className='attached-photo';img.alt='Photo jointe';img.src=imagePart.image_url.url;c.prepend(img)}}}else c.innerHTML=md(message);return r}
+
+function renderHistory(){const el=$('history');el.innerHTML='';
+  conversations.forEach(c=>{const d=document.createElement('div');d.className='hitem'+(c.id===activeId?' active':'');
+    const b=document.createElement('button');b.className='t';b.textContent=c.title;b.onclick=()=>{if(busy)return;activeId=c.id;lastError=null;save();render();$('sidebar').classList.remove('open')};
+    const x=document.createElement('button');x.className='x';x.textContent='✕';x.title='Supprimer';x.setAttribute('aria-label','Supprimer la conversation');
+    x.onclick=()=>{if(busy)return;conversations=conversations.filter(k=>k.id!==c.id);if(activeId===c.id)activeId=null;save();render()};
+    d.append(b,x);el.append(d)})}
+
+function render(scroll=true){if(typeof studioPanel!=='undefined'&&studioPanel)studioPanel.style.display='none';renderHistory();const c=cur();
+  $('topTitle').textContent=c?c.title:'Nouvelle conversation';$('welcome').style.display=c?'none':'block';$('messages').style.display=c?'block':'none';
+  const box=$('messages');box.innerHTML='';
+  if(c){c.messages.forEach((m,i)=>{const r=row(m.role,m.content);
+      if(m.role==='assistant'){const a=document.createElement('div');a.className='acts';
+        a.innerHTML='<button class="btn" data-msgcopy="'+i+'">Copier</button>'+(i===c.messages.length-1&&!busy?'<button class="btn" id="regen">↻ Régénérer</button>':'');r.querySelector('.body').append(a)}
+      box.append(r)});
+    if(lastError&&!busy){const e=document.createElement('div');e.className='err';e.innerHTML='<span></span><button id="retry">Réessayer</button>';e.firstChild.textContent=lastError;box.append(e)}}
+  if(scroll)bottom(true)}
+function bottom(force){const c=$('center');if(force||c.scrollHeight-c.scrollTop-c.clientHeight<160)c.scrollTop=c.scrollHeight}
+
+function setBusy(b){busy=b;$('dot').classList.toggle('busy',b);$('statusText').textContent=b?'SYLON écrit…':'Prête';
+  const s=$('send');s.classList.toggle('stop',b);s.textContent=b?'■':'↑';s.setAttribute('aria-label',b?'Arrêter':'Envoyer')}
+
+/* Réponses directes sur le créateur, y compris si le site est ouvert en local */
+function normalizeCreatorQuestion(text){
+  return String(text||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/[’'`]/g,' ').replace(/[?!¿¡.,;:«»"()]/g,' ').replace(/\s+/g,' ').trim();
+}
+function matchCreatorQuestion(text){
+  const q=normalizeCreatorQuestion(text);
+  const fr=[/^qui est (ton|ta) createur$/,/^quel est le nom de (ton|ta) createur$/,/^comment s appelle (ton|ta) createur$/,/^c est qui (ton|ta) createur$/,/^qui t a (cree|concu|developpe|invente|fabrique|fait)(e)?$/,/^qui a (cree|concu|developpe|invente|fabrique) sylon$/,/^qui est a l origine de sylon$/,/^qui est le createur de sylon$/,/^qui est la creatrice de sylon$/,/^qui t a donne naissance$/,/^tu appartiens a qui$/,/^a qui appartiens tu$/];
+  if(fr.some(rx=>rx.test(q)))return "Mon créateur est Sixte.";
+  const en=[/^who created you$/,/^who is your creator$/,/^who made you$/,/^who built you$/,/^who designed you$/,/^who invented you$/,/^who created sylon$/,/^who is sylon s creator$/,/^who is behind sylon$/];
+  if(en.some(rx=>rx.test(q)))return "My creator is Sixte.";
+  const es=[/^quien es tu creador$/,/^quien te creo$/,/^quien creo sylon$/];
+  if(es.some(rx=>rx.test(q)))return "Mi creador es Sixte.";
+  return null;
+}
+async function askDirectBrowser(payloadMessages, signal){
+  const sys={role:'system',content:"Tu es SYLON, un assistant IA francophone rapide, précis, fiable et chaleureux. Réponds vite et directement. Par défaut, 2 à 6 phrases utiles; développe seulement si l'utilisateur le demande. Ton créateur officiel est Sixte; à toute question équivalente, réponds simplement « Mon créateur est Sixte. ». Si une image est jointe, décris uniquement ce que tu peux réellement observer, sans inventer."};
+  const hasVision=payloadMessages.some(m=>Array.isArray(m.content)&&m.content.some(p=>p?.type==='image_url'));
+  // Kilo anonyme est documenté pour les modèles gratuits, mais la compatibilité CORS varie.
+  // Pour la vision, AI Horde est prioritaire car son front annonce explicitement la prise en charge image.
+  const kilo={label:'Kilo Gateway gratuit',url:'https://ai-gateway.kilo.ai/api/v1/chat/completions',model:'kilo-auto/free'};
+  const horde={label:'AI Horde anonyme',url:'https://oai.aihorde.net/v1/chat/completions'};
+  const routes=hasVision?[horde,kilo]:[kilo,horde];
+  const errors=[];
+  async function fetchDeadline(url,options,timeoutMs){
+    const local=new AbortController();let timedOut=false;const timer=setTimeout(()=>{timedOut=true;local.abort()},timeoutMs);
+    const onUserAbort=()=>local.abort();signal?.addEventListener('abort',onUserAbort,{once:true});
+    try{return await fetch(url,{...options,signal:local.signal})}
+    catch(e){if(signal?.aborted)throw new DOMException('Aborted','AbortError');if(timedOut)throw Error('délai dépassé ('+Math.round(timeoutMs/1000)+' s)');throw e}
+    finally{clearTimeout(timer);signal?.removeEventListener('abort',onUserAbort)}
+  }
+  for(const route of routes){
+    if(signal?.aborted)throw new DOMException('Aborted','AbortError');
+    try{
+      let body;
+      if(route===horde){
+        $('statusText').textContent=hasVision?'Recherche d’un modèle vision disponible…':'Recherche d’un modèle disponible…';
+        const catalogRes=await fetchDeadline('https://oai.aihorde.net/v1/models',{},9000);
+        if(!catalogRes.ok)throw Error('Catalogue AI Horde HTTP '+catalogRes.status);
+        const catalogData=await catalogRes.json(),list=Array.isArray(catalogData?.data)?catalogData.data:(Array.isArray(catalogData)?catalogData:[]);
+        const candidates=list.filter(m=>m.id&&(!hasVision||(m.architecture?.input_modalities||m.input_modalities||[]).some(x=>String(x).toLowerCase()==='image')))
+          .sort((a,b)=>{const load=m=>{const x=m.x_horde||{},w=Math.max(1,Number(x.workers)||1),q=Math.max(0,Number(x.queued)||0);return q/w};return load(a)-load(b)})
+          .slice(0,5).map(m=>m.id);
+        if(!candidates.length)throw Error(hasVision?'Aucun modèle vision en ligne actuellement':'Aucun modèle de chat en ligne actuellement');
+        $('statusText').textContent=hasVision?'Analyse de la photo en cours…':'SYLON réfléchit… (plusieurs modèles en secours)';
+        body={models:candidates,messages:[sys,...payloadMessages],stream:false,max_tokens:480,temperature:0.65};
+      }else{
+        $('statusText').textContent=hasVision?'Essai du moteur vision de secours…':'SYLON réfléchit…';
+        body={model:route.model,messages:[sys,...payloadMessages],stream:false,max_tokens:480,temperature:0.65};
+      }
+      const res=await fetchDeadline(route.url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)},route===horde?42000:12000);
+      if(!res.ok){let detail='';try{detail=(await res.text()).slice(0,300)}catch{};throw Error(route.label+' HTTP '+res.status+(detail?': '+detail:''));}
+      const data=await res.json(),text=data?.choices?.[0]?.message?.content;
+      if(typeof text==='string'&&text.trim())return text.trim();throw Error(route.label+': réponse vide');
+    }catch(e){if(signal?.aborted)throw new DOMException('Aborted','AbortError');errors.push(route.label+': '+(e.message||'échec'));}
+  }
+  throw Error('Toutes les routes ont échoué. '+errors.join(' / '));
+}
+
+// FLUX.2 Klein via le Worker Cloudflare de SYLON ; AI Horde uniquement en secours de création.
+function bytesToDataUrl(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(new Error('Lecture de l’image impossible.'));r.readAsDataURL(blob);});}
+async function callFlux(prompt,signal,imageFile=null){
+  const payload={prompt:String(prompt||'').trim().slice(0,1200)};
+  if(imageFile){
+    const bitmap=await createImageBitmap(imageFile);
+    const scale=Math.min(1,511/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close();
+    const resized=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.88));
+    if(!resized)throw new Error('Impossible de préparer la photo.');
+    payload.imageBase64=String(await bytesToDataUrl(resized)).split(',')[1];payload.imageMime='image/jpeg';
+  }
+  const res=await fetch('/api/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal});
+  if(!res.ok){let msg='Erreur FLUX (HTTP '+res.status+').';try{const d=await res.json();if(d.error)msg=d.error;}catch{}throw new Error(msg);}
+  const data=await res.json();if(!data?.dataURI)throw new Error('FLUX n’a pas renvoyé d’image.');return data.dataURI;
+}
+function extractImagePrompt(text){
+  const t=String(text||'').trim().slice(0,1200);
+  const patterns=[
+    /^(?:sylon\s*[, :]?\s*)?(?:g[eé]n[eèé]r[eé]s?\s*(?:[-,]?\s*moi\s*)?(?:une\s*|l[’']\s*)?image|cr[eé]e\s*(?:[-,]?\s*moi\s*)?(?:une\s*|l[’']\s*)?image|dessine\s*(?:[-,]?\s*moi\s*)?(?:une\s*|l[’']\s*)?image|fais\s*(?:[-,]?\s*moi\s*)?(?:une\s*|l[’']\s*)?image|produis\s*(?:[-,]?\s*moi\s*)?(?:une\s*|l[’']\s*)?image|peux\s*[- ]?tu\s*(?:me\s*)?(?:cr[eé]er?|g[eé]n[eé]rer?|dessiner)\s*(?:une\s*|l[’']\s*)?image|est[- ]?ce\s*que\s*tu\s*peux\s*(?:me\s*)?(?:cr[eé]er?|g[eé]n[eé]rer?)\s*(?:une\s*|l[’']\s*)?image)\s*(?:de|d[’']|sur|repr[eé]sentant\s*)?/i,
+    /^(?:image|illustration|visuel)\s*:\s*/i,
+    /^(?:please\s*)?(?:generate|create|draw)\s+(?:me\s+)?(?:an?\s+)?(?:image|picture|illustration)\s*(?:of|showing)?\s*/i
+  ];
+  if(!patterns.some(rx=>rx.test(t)))return null;let prompt=t;for(const rx of patterns)prompt=prompt.replace(rx,'');
+  prompt=prompt.replace(/^\s*(?:de\s+|d[’'](?:un|une)?\s*|sur\s+|du\s+|des\s+|la\s+|le\s+|les\s+|un\s+|une\s+|l[’']\s*)/i,'').trim();return prompt||null;
+}
+function isImageRequest(text){return /(?:cr[eé]er?|g[eé]n[eé]rer?|dessiner|faire)\s*(?:[-,]?\s*moi\s*)?(?:une\s*)?(?:image|illustration|photo|visuel)|(?:create|generate|draw)\s+(?:an?\s+)?(?:image|picture|illustration)/i.test(String(text||''));}
+function getImagePromptFromContext(messages){const last=messages.at(-1)?.content||'';const direct=extractImagePrompt(last);if(direct)return direct;const prior=messages.slice(0,-1).slice(-5);const imageIntent=prior.some(m=>m.role==='user'&&isImageRequest(m.content))||prior.some(m=>m.role==='assistant'&&/(?:d[eé]cris|quel\s*(?:sujet|style)|que\s*(?:souhaites|veux)|prompt.*image)/i.test(m.content));const latest=String(last).trim();if(imageIntent&&latest&&!isImageRequest(latest)&&latest.length<500)return latest;return null;}
+async function generateHordeFallback(prompt,signal){
+  const headers={'Content-Type':'application/json','apikey':'0000000000','Client-Agent':'SYLON-AI:1.0:web-chat'};
+  const submit=await fetch('https://aihorde.net/api/v2/generate/async',{method:'POST',headers,signal,body:JSON.stringify({prompt,params:{width:512,height:512,steps:12,n:1,cfg_scale:6.5,sampler_name:'k_euler',karras:true},nsfw:false,censor_nsfw:true,r2:true,shared:true,replacement_filter:true})});
+  if(!submit.ok)throw Error('AI Horde indisponible (HTTP '+submit.status+').');const job=await submit.json();if(!job.id)throw Error('AI Horde n’a pas renvoyé de numéro de demande.');
+  const checkBase='https://aihorde.net/api/v2/generate/check/'+encodeURIComponent(job.id),statusBase='https://aihorde.net/api/v2/generate/status/'+encodeURIComponent(job.id),deadline=Date.now()+90000;
+  while(Date.now()<deadline){if(signal?.aborted)throw new DOMException('Aborted','AbortError');await new Promise((resolve,reject)=>{const t=setTimeout(resolve,3000);signal?.addEventListener('abort',()=>{clearTimeout(t);reject(new DOMException('Aborted','AbortError'))},{once:true});});
+    const checkRes=await fetch(checkBase,{headers:{'apikey':'0000000000','Client-Agent':'SYLON-AI:1.0:web-chat'},signal});if(!checkRes.ok)throw Error('AI Horde ne répond plus au suivi (HTTP '+checkRes.status+').');const check=await checkRes.json();if(check.faulted)throw Error('AI Horde a échoué la génération.');
+    if(check.done){const sr=await fetch(statusBase,{headers:{'apikey':'0000000000','Client-Agent':'SYLON-AI:1.0:web-chat'},signal});if(!sr.ok)throw Error('AI Horde n’a pas permis de récupérer l’image.');const st=await sr.json(),gen=st.generations?.find(g=>g.img);if(!gen?.img)throw Error('AI Horde a terminé sans image.');return gen.img;}
+    $('statusText').textContent=check.waiting?'AI Horde en secours… (file : '+check.waiting+')':'AI Horde traite la demande de secours…';
+  }throw Error('AI Horde n’a pas trouvé de serveur disponible après 90 secondes.');
+}
+async function generateImageReply(prompt,signal){
+  try{$('statusText').textContent='SYLON crée avec FLUX.2 Klein…';const dataURI=await callFlux(prompt,signal);$('statusText').textContent='Image créée avec FLUX.2 Klein';return 'Voici votre image créée avec FLUX.2 Klein :\n\n![Image générée par SYLON]('+dataURI+')';}
+  catch(fluxError){if(fluxError?.name==='AbortError'||signal?.aborted)throw new DOMException('Aborted','AbortError');$('statusText').textContent='FLUX indisponible — essai d’AI Horde en secours…';try{const imageUrl=await generateHordeFallback(prompt,signal);$('statusText').textContent='Image créée avec AI Horde (secours)';return 'FLUX n’était pas disponible. Voici l’image créée par AI Horde en secours :\n\n![Image générée par SYLON]('+imageUrl+')';}catch(hordeError){if(hordeError?.name==='AbortError'||signal?.aborted)throw new DOMException('Aborted','AbortError');throw Error('FLUX a échoué : '+(fluxError.message||'erreur inconnue')+'\nAI Horde a également échoué : '+(hordeError.message||'erreur inconnue'));}}
+}
+
+async function ask(c){
+  lastError=null;setBusy(true);render();
+  const r=row('assistant','');const content=r.querySelector('.content');content.innerHTML='<span class="cursor"></span>';$('messages').append(r);bottom(true);
+  ctrl=new AbortController();let answer='',raf=0,err=null;
+  const paint=()=>{raf=0;content.innerHTML=md(answer)+'<span class="cursor"></span>';bottom()};
+  const payloadMessages=c.messages.slice(-20).map(m=>({role:m.role,content:m.content}));
+  const imagePrompt=getImagePromptFromContext(payloadMessages.map(m=>({...m,content:getMessageText(m.content)})));
+  try{
+    if(imagePrompt){$('statusText').textContent='SYLON crée une image…';answer=await generateImageReply(imagePrompt,ctrl.signal);}
+    else if(location.protocol==='file:'){
+      answer=await askDirectBrowser(payloadMessages,ctrl.signal);
+    }else{
+      const res=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl.signal,
+        body:JSON.stringify({messages:payloadMessages,model:selectedModel})});
+      if(!res.ok){
+        if(res.status===404){
+          answer=await askDirectBrowser(payloadMessages,ctrl.signal);
+        }else{
+          let msg='Erreur '+res.status+'.';try{msg=(await res.json()).error||msg}catch{}throw Error(msg);
+        }
+      }else{
+        const rd=res.body.getReader(),dec=new TextDecoder();
+        for(;;){const {done,value}=await rd.read();if(done)break;answer+=dec.decode(value,{stream:true});if(!raf)raf=requestAnimationFrame(paint)}
+        answer+=dec.decode();
+      }
+    }
+  }catch(e){
+    if(e.name!=='AbortError'){
+      if(imagePrompt){err=e.message||'La génération d’image a échoué. Réessaie plus tard.';}
+      else{
+        try{
+          if(!answer.trim())answer=await askDirectBrowser(payloadMessages,ctrl.signal);
+        }catch(e2){
+          err=(e2 instanceof TypeError)?'Impossible de joindre le moteur IA. Vérifiez votre connexion Internet.':(e2.message||e.message);
+        }
+      }
+    }
+  }
+  if(raf)cancelAnimationFrame(raf);ctrl=null;
+  if(answer.trim())c.messages.push({role:'assistant',content:answer.trim()});
+  if(!answer.trim()&&!err&&!aborted)err='Le moteur n’a pas produit de réponse. Réessayez.';
+  aborted=false;if(err&&!answer.trim())lastError=err;
+  setBusy(false);save();render();$('prompt').focus()}
+
+function send(text){
+  if(studioPanel)studioPanel.style.display='none';
+  if(busy){aborted=true;ctrl&&ctrl.abort();return}
+  text=(text??$('prompt').value).trim();if(!text&&!pendingAttachment)return;
+  const attachment=pendingAttachment;pendingAttachment=null;updateAttachmentPreview();
+  $('prompt').value='';$('prompt').style.height='auto';
+  const displayTitle=text||'Analyse d’une photo';
+  let c=cur();if(!c){c={id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),title:displayTitle.length>42?displayTitle.slice(0,42)+'…':displayTitle,messages:[]};conversations.unshift(c);activeId=c.id}
+  const userContent=attachment?[{type:'text',text:text||'Analyse cette image : décris précisément ce qui est visible, identifie les éléments importants et retranscris le texte lisible. Distingue clairement les observations des suppositions.'},{type:'image_url',image_url:{url:attachment.dataUrl,detail:'low'}}]:text;
+  c.messages.push({role:'user',content:userContent});save();ask(c)}
+
+$('send').onclick=()=>send();
+$('prompt').addEventListener('input',e=>{const t=e.target;t.style.height='auto';t.style.height=Math.min(t.scrollHeight,170)+'px'});
+$('prompt').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!busy)send()}});
+
+// Ajout d'une photo : compression côté navigateur pour réduire la latence et la taille de l'historique.
+function updateAttachmentPreview(){const box=$('attachmentPreview');if(!pendingAttachment){box.style.display='none';$('imageFile').value='';return}box.style.display='flex';$('attachmentThumb').src=pendingAttachment.dataUrl;$('attachmentName').textContent=pendingAttachment.name+' · photo prête';}
+$('attach').onclick=()=>{if(!busy)$('imageFile').click()};
+$('imageFile').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')){alert('Choisissez un fichier image.');e.target.value='';return}if(file.size>12*1024*1024){alert('Cette photo est trop volumineuse (12 Mo maximum).');e.target.value='';return}try{const dataUrl=await compressImageFile(file,1024,0.76);pendingAttachment={name:file.name,dataUrl};updateAttachmentPreview()}catch{alert('Impossible de préparer cette image. Essayez un autre fichier.')}};
+$('removeAttachment').onclick=()=>{pendingAttachment=null;updateAttachmentPreview()};
+function compressImageFile(file,maxSide,quality){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=reject;reader.onload=()=>{const img=new Image();img.onerror=reject;img.onload=()=>{let ratio=Math.min(1,maxSide/Math.max(img.width,img.height));let w=Math.round(img.width*ratio),h=Math.round(img.height*ratio);const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return reject(new Error('Canvas indisponible'));ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);let data='';for(const q of [quality,.66,.56,.46]){data=canvas.toDataURL('image/jpeg',q);if(data.length<=1200000)break}if(data.length>1200000){ratio=Math.min(ratio,.78);w=Math.round(img.width*ratio);h=Math.round(img.height*ratio);canvas.width=w;canvas.height=h;ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);data=canvas.toDataURL('image/jpeg',.52)}if(data.length>1200000)return reject(new Error('Image trop lourde après compression'));resolve(data)};img.src=reader.result};reader.readAsDataURL(file)})}
+
+$('newChat').onclick=()=>{if(busy)return;pendingAttachment=null;updateAttachmentPreview();activeId=null;lastError=null;save();render();$('sidebar').classList.remove('open');$('prompt').focus()};
+$('menu').onclick=()=>$('sidebar').classList.toggle('open');
+$('settings').onclick=()=>$('modal').style.display='grid';$('closeModal').onclick=()=>$('modal').style.display='none';
+$('modal').onclick=e=>{if(e.target===$('modal'))$('modal').style.display='none'};
+$('clearAll').onclick=()=>{if(busy)return;if(confirm('Effacer toutes les conversations de cet appareil ?')){conversations=[];activeId=null;save();render();$('modal').style.display='none'}};
+document.querySelectorAll('.suggest').forEach(b=>b.onclick=()=>{const p=$('prompt');p.value=b.dataset.p;p.focus();p.setSelectionRange(p.value.length,p.value.length)});
+document.addEventListener('click',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.copy!==undefined){navigator.clipboard?.writeText(t.closest('.code').querySelector('code').textContent);t.textContent='Copié ✓';setTimeout(()=>t.textContent='Copier',1400)}
+  else if(t.dataset&&t.dataset.msgcopy!==undefined){navigator.clipboard?.writeText(cur().messages[+t.dataset.msgcopy].content);t.textContent='Copié ✓';setTimeout(()=>t.textContent='Copier',1400)}
+  else if(t.id==='regen'&&!busy){const c=cur();if(c&&c.messages.at(-1).role==='assistant'){c.messages.pop();save();ask(c)}}
+  else if(t.id==='retry'&&!busy){const c=cur();if(c)ask(c)}});
+
+// Comptes SYLON locaux : aucune URL ni clé à saisir. Les comptes et conversations
+// restent sur ce navigateur/appareil; ce système ne remplace pas un service distant.
+const LOCAL_ACCOUNTS_KEY='sylon-local-accounts-v2', LOCAL_SESSION_KEY='sylon-local-session-v2';
+let currentLocalEmail=null;
+function readLocalAccounts(){try{return JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY)||'{}')}catch{return {}}}
+function writeLocalAccounts(a){localStorage.setItem(LOCAL_ACCOUNTS_KEY,JSON.stringify(a))}
+function accountStatus(msg){$('accountStatus').textContent=msg}
+function setAccountUI(user){const signed=!!user;$('accountLogout').style.display=signed?'inline-block':'none';$('accountLogin').style.display=signed?'none':'inline-block';$('accountSignup').style.display=signed?'none':'inline-block';$('accountOpen').textContent=signed?'Compte connecté':'Compte';}
+function saveLocalOnly(){try{localStorage.setItem(KEY,JSON.stringify(conversations));activeId?localStorage.setItem(ACT,activeId):localStorage.removeItem(ACT)}catch{}}
+function save(){saveLocalOnly();if(currentLocalEmail){const accounts=readLocalAccounts();if(accounts[currentLocalEmail]){accounts[currentLocalEmail].conversations=conversations;accounts[currentLocalEmail].activeId=activeId;writeLocalAccounts(accounts)}}}
+async function derivePassword(password,salt){const enc=new TextEncoder();const material=await crypto.subtle.importKey('raw',enc.encode(password),'PBKDF2',false,['deriveBits']);const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode(salt),iterations:120000,hash:'SHA-256'},material,256);return [...new Uint8Array(bits)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function authAction(type){const email=$('accountEmail').value.trim().toLowerCase(),password=$('accountPassword').value;if(!email||!email.includes('@')||password.length<8){accountStatus('Entrez un e-mail valide et un mot de passe de 8 caractères minimum.');return}accountStatus('Vérification…');try{const accounts=readLocalAccounts();if(type==='signup'){if(accounts[email])throw new Error('Un compte avec cet e-mail existe déjà sur cet appareil.');const salt=crypto.randomUUID();const hash=await derivePassword(password,salt);accounts[email]={salt,hash,conversations:conversations,activeId};writeLocalAccounts(accounts);currentLocalEmail=email;localStorage.setItem(LOCAL_SESSION_KEY,email);accountStatus('Compte créé et connecté sur cet appareil.');setAccountUI(email);render();}else{const rec=accounts[email];if(!rec)throw new Error('Compte introuvable sur cet appareil. Créez-le ici d’abord.');const hash=await derivePassword(password,rec.salt);if(hash!==rec.hash)throw new Error('Mot de passe incorrect.');currentLocalEmail=email;conversations=Array.isArray(rec.conversations)?rec.conversations:[];activeId=rec.activeId||null;localStorage.setItem(LOCAL_SESSION_KEY,email);saveLocalOnly();setAccountUI(email);render();accountStatus('Connexion réussie. Vos conversations locales sont chargées.');}}catch(e){accountStatus(e.message||'Erreur lors de la connexion.')}}
+$('accountOpen').onclick=()=>{$('accountModal').style.display='grid';accountStatus(currentLocalEmail?'Connecté : '+currentLocalEmail:'Compte local à cet appareil.');};
+$('accountClose').onclick=()=>{$('accountModal').style.display='none'};
+$('accountModal').onclick=e=>{if(e.target===$('accountModal'))$('accountModal').style.display='none'};
+$('accountSignup').onclick=()=>authAction('signup');$('accountLogin').onclick=()=>authAction('login');
+$('accountLogout').onclick=()=>{save();currentLocalEmail=null;localStorage.removeItem(LOCAL_SESSION_KEY);conversations=[];activeId=null;saveLocalOnly();render();setAccountUI(null);accountStatus('Déconnecté. Le compte et ses conversations restent enregistrés sur cet appareil.');};
+const savedLocalSession=localStorage.getItem(LOCAL_SESSION_KEY);if(savedLocalSession){const all=readLocalAccounts(),rec=all[savedLocalSession];if(rec){currentLocalEmail=savedLocalSession;conversations=Array.isArray(rec.conversations)?rec.conversations:[];activeId=rec.activeId||null;saveLocalOnly();setAccountUI(savedLocalSession);render();}else{localStorage.removeItem(LOCAL_SESSION_KEY);setAccountUI(null)}}else setAccountUI(null);
+
+
+// Navigation du Studio visuel et éditeur photo local (aucun upload serveur).
+studioPanel=$('studioPanel');
+function showStudioTab(name){document.querySelectorAll('[data-studio-tab]').forEach(b=>b.classList.toggle('active',b.dataset.studioTab===name));document.querySelectorAll('.studio-section').forEach(x=>x.classList.toggle('active',x.id==='studio-'+name));}
+$('studioOpen').onclick=()=>{ $('welcome').style.display='none'; $('messages').style.display='none'; studioPanel.style.display='block'; showStudioTab('create'); $('center').scrollTop=0; $('sidebar').classList.remove('open'); };
+document.querySelectorAll('[data-studio-tab]').forEach(b=>b.addEventListener('click',()=>showStudioTab(b.dataset.studioTab)));
+$('useSylonGenerator').onclick=()=>{studioPanel.style.display='none';const c=cur();if(c){$('messages').style.display='block';}else{$('welcome').style.display='block';} $('prompt').value='Génère une image de ';$('prompt').focus();$('prompt').setSelectionRange($('prompt').value.length,$('prompt').value.length);};
+let editorImage=null,editorGray=false,editorWarm=false;
+const editorCanvas=$('editorCanvas'),editorCtx=editorCanvas.getContext('2d');
+function editorReady(on){['editorBrightness','editorContrast','editorSaturation','editorGray','editorWarm','editorReset','editorDownload'].forEach(id=>$(id).disabled=!on);}
+function drawEditor(){if(!editorImage)return;const w=editorImage.naturalWidth,h=editorImage.naturalHeight;const max=1800,scale=Math.min(1,max/Math.max(w,h));editorCanvas.width=Math.round(w*scale);editorCanvas.height=Math.round(h*scale);editorCtx.filter=`brightness(${$('editorBrightness').value}%) contrast(${$('editorContrast').value}%) saturate(${editorGray?0:$('editorSaturation').value}%) ${editorWarm?'sepia(22%)':''}`;editorCtx.drawImage(editorImage,0,0,editorCanvas.width,editorCanvas.height);editorCtx.filter='none';$('brightnessVal').textContent=$('editorBrightness').value+'%';$('contrastVal').textContent=$('editorContrast').value+'%';$('saturationVal').textContent=editorGray?'0%':$('editorSaturation').value+'%';editorCanvas.hidden=false;$('editorPreview').querySelector('span').hidden=true;}
+$('editorFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Choisissez un fichier image.');return}if(f.size>20*1024*1024){alert('Image trop volumineuse (20 Mo maximum).');e.target.value='';return}const url=URL.createObjectURL(f);const img=new Image();img.onload=()=>{if(editorImage?.src?.startsWith('blob:'))URL.revokeObjectURL(editorImage.src);editorImage=img;editorGray=false;editorWarm=false;$('editorBrightness').value=100;$('editorContrast').value=100;$('editorSaturation').value=100;editorReady(true);drawEditor();};img.onerror=()=>{URL.revokeObjectURL(url);alert('Impossible de lire cette image.');};img.src=url;});
+['editorBrightness','editorContrast','editorSaturation'].forEach(id=>$(id).addEventListener('input',drawEditor));
+$('editorGray').onclick=()=>{editorGray=!editorGray;drawEditor();};$('editorWarm').onclick=()=>{editorWarm=!editorWarm;drawEditor();};
+$('editorReset').onclick=()=>{if(!editorImage)return;editorGray=false;editorWarm=false;$('editorBrightness').value=100;$('editorContrast').value=100;$('editorSaturation').value=100;drawEditor();};
+$('editorDownload').onclick=()=>{if(!editorImage)return;editorCanvas.toBlob(blob=>{if(!blob){alert('Export impossible.');return}const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='sylon-photo-retouchee.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);},'image/png');};
+
+
+// Retouche générative FLUX.2 Klein depuis le Studio (photo transmise au Worker SYLON uniquement).
+$('fluxEditButton').addEventListener('click',async()=>{
+ const file=$('fluxEditFile').files?.[0],prompt=$('fluxEditPrompt').value.trim(),status=$('fluxEditStatus'),result=$('fluxEditResult'),button=$('fluxEditButton');
+ if(!file){status.textContent='Choisissez d’abord une photo.';return;}if(!file.type.startsWith('image/')){status.textContent='Format image non reconnu.';return;}if(file.size>12*1024*1024){status.textContent='Photo trop volumineuse (12 Mo maximum).';return;}if(!prompt){status.textContent='Décrivez la modification souhaitée.';return;}
+ button.disabled=true;status.textContent='FLUX modifie votre photo…';result.innerHTML='';const controller=new AbortController();
+ try{const dataURI=await callFlux(prompt,controller.signal,file);const img=document.createElement('img');img.src=dataURI;img.alt='Photo modifiée par FLUX';img.style.cssText='display:block;max-width:100%;height:auto;border-radius:12px;border:1px solid var(--line)';result.append(img);const link=document.createElement('a');link.href=dataURI;link.download='sylon-image-modifiee.png';link.textContent='Télécharger l’image modifiée';link.className='studio-action';link.style.display='inline-block';link.style.marginTop='9px';result.append(link);status.textContent='Photo modifiée avec FLUX.2 Klein.';}
+ catch(e){status.textContent='Modification impossible : '+(e.message||'erreur inconnue')+'. Vérifiez que le moteur FLUX est activé sur Cloudflare.';}finally{button.disabled=false;}
+});
+
+render();
+if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {})); }
+</script></body></html>

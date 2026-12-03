@@ -1,0 +1,13 @@
+{
+  "name": "SYLON AI — Assistant IA en ligne",
+  "short_name": "SYLON",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#07090d",
+  "theme_color": "#07090d",
+  "description": "Assistant IA pour questions, rédaction, idées, analyse d'images et création visuelle.",
+  "icons": [
+    {"src":"/favicon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}
+  ]
+}

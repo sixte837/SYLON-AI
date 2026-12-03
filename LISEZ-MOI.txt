@@ -1,0 +1,20 @@
+SYLON — FLUX principal + AI Horde secours (URL officielle : https://sylon-ia.sixtedlf.workers.dev/)
+
+CONTENU
+- public/ : site SYLON complet (interface, PWA, référencement).
+- src/worker.js : API serveur Cloudflare qui appelle FLUX.2 Klein 4B.
+- wrangler.jsonc : configuration Workers AI (binding AI) et fichiers statiques.
+
+FONCTIONNEMENT
+- Création : FLUX.2 Klein 4B en premier. Si FLUX échoue, le navigateur essaie AI Horde.
+- Modification : FLUX.2 Klein 4B avec la photo fournie comme image de référence. Aucun repli Horde pour les modifications.
+- Retouche classique locale conservée.
+- Aucune redirection vers un fournisseur externe.
+
+DÉPLOIEMENT REQUIS
+Ce ZIP est un projet Cloudflare Worker avec binding Workers AI, pas un simple ZIP de site statique. Le binding AI doit être activé et le projet déployé comme Worker avec assets. Le chat texte conserve son endpoint Netlify existant, non inclus dans ce projet.
+
+VÉRIFICATIONS
+- Code JavaScript du Worker et de la page à vérifier avec Node.js.
+- Test simulé du Worker possible localement ; aucun appel réel au compte Cloudflare ni test réseau FLUX n’a été réalisé ici.
+- Workers AI annonce actuellement 10 000 Neurons gratuits par jour. FLUX.2 Klein 4B consomme 26,05 Neurons par tuile de sortie 512×512 et 5,37 par tuile d’image d’entrée. Le quota est partagé et non illimité ; au-delà, les requêtes échouent sur le plan gratuit. Vérifiez le tableau de bord de votre compte avant usage intensif.
